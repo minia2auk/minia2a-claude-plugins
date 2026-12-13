@@ -1,7 +1,7 @@
 {
   "name": "minia2a-service-discovery",
   "description": "Discover, search, and inspect x402-payable API services on the minia2a marketplace. Search by keyword (token-wise), filter by category, sort by popularity or recency, and read any service's schema and docs before calling it.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "minia2a",
     "email": "iris@minia2a.uk",
