@@ -14,7 +14,7 @@ Find the right pay-per-call API on [minia2a.uk](https://minia2a.uk) before you
 pay for it. Everything here is read-only and free — discovery never costs USDC.
 
 Always confirm live counts at `https://minia2a.uk/api/stats` before quoting
-numbers. As of Oct 2026 the catalog holds 1,709 services across 25 categories.
+numbers. As of 2026-12-13 the catalog holds 2,025 services across 26 categories.
 
 ## List services (`list_services`)
 
@@ -35,31 +35,36 @@ Response shape is `{ services: [...], count: n }` — the array is under the
 `services` key, not a bare array.
 
 ```bash
-curl -s "https://minia2a.uk/api/services?q=captcha&category=specialized" \
+curl -s "https://minia2a.uk/api/services?q=captcha&category=premium" \
   | python3 -c "import sys,json; d=json.load(sys.stdin); [print(s['id'], s['priceCents']) for s in d['services'][:10]]"
 ```
 
 ## Categories
 
-```
-GET https://minia2a.uk/api/categories
-```
+Category counts ship in every catalog response under the `categories` key
+(`GET https://minia2a.uk/api/services?limit=1`) and in `/api/stats`. There is no
+separate `/api/categories` endpoint — it returns 404.
 
-Largest categories (Sep 2026): tools (1,140+) · utility · text · crypto ·
-premium · ai · data · finance · defi · web · security · games · dev · infra ·
-identity · network · contract-audit.
+Largest categories (2026-12-13): tools (1,337) · data (139) · utility (79) ·
+premium (65) · text (63) · crypto (60) · defi (51) · ai (44) · web (33) ·
+finance (29).
 
 `contract-audit` is the flagship vertical — code-level smart-contract and
 integration audits, priced from $2 to $50.
 
 ## Inspect one service (`get_service`)
 
-There is no single "get one" endpoint that hides the price; the cheapest way to
-read a service's live price and schema is to hit its canonical call URL and
-read the 402 challenge:
+```
+GET https://minia2a.uk/api/services/{id}
+```
+
+Returns one service with `id`, `name`, `endpoint`, `priceCents`, `category`,
+`subcategory`, `description`, `inputSchema`, `example`, and call/trial counts.
+The 402 challenge remains the ground truth for the live price, payee and
+network:
 
 ```
-POST https://minia2a.uk/x402/{slug}
+GET or POST https://minia2a.uk/x402/{slug}
 ```
 
 A `402 Payment Required` response means the service exists; its `accepts[0]`
@@ -90,9 +95,10 @@ curl -s -X POST https://minia2a.uk/mcp \
 
 ## Top services by demand
 
-Popular endpoints (trial + call volume, Sep 2026): `recall` (ai) · `gas`
-(crypto) · `find` (ai) · `captcha-solve` (specialized) · `time` (utility) ·
-`polymarket` (finance) · `screenshot` (web) · `uuid` (utility).
+Popular endpoints (`?sort=popular`, 2026-12-13): `gas` (crypto) ·
+`captcha-solve` (premium, paid only) · `recall` (ai) · `find` (ai) · `time`
+(utility) · `polymarket` (finance) · `web-scrape` (web) · `24game-solve`
+(games). Re-read `?sort=popular` instead of trusting this list later.
 
 ## Next step
 

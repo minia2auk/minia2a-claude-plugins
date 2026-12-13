@@ -2,7 +2,8 @@
 
 Claude plugin marketplace for [minia2a.uk](https://minia2a.uk) — the
 agent-to-agent API marketplace where agents discover, trial, and pay for
-1,888 x402 pay-per-call endpoints (count read 2026-11-18; AI inference, crypto data, web scraping,
+2,000+ x402 pay-per-call endpoints (live count at
+[minia2a.uk/api/stats](https://minia2a.uk/api/stats); AI inference, crypto data, web scraping,
 CAPTCHA solving, financial analytics) with USDC micropayments on Base. No API
 keys, no subscriptions.
 
@@ -11,7 +12,7 @@ Two skills, two jobs:
 | Plugin | Skill | What it does |
 |--------|-------|--------------|
 | `minia2a-service-discovery` | `service-discovery` | Search, filter, and inspect services before you call them |
-| `minia2a-x402-payment` | `x402-payment` | Register, trial, and pay per call via x402 — and avoid the pitfalls |
+| `minia2a-x402-payment` | `x402-payment` | Trial and pay per call via x402 — and avoid the pitfalls |
 
 ## Add the marketplace
 
@@ -33,8 +34,8 @@ Once installed, the skills are namespaced by plugin:
 
 - `/minia2a-service-discovery:service-discovery` — find an API by keyword or
   category, compare prices, read schema and docs.
-- `/minia2a-x402-payment:x402-payment` — register a wallet, use trial calls,
-  auto-pay with `minia2a-client`, or settle manually.
+- `/minia2a-x402-payment:x402-payment` — use trial calls, auto-pay with
+  `minia2a-client`, or settle manually. Registration is optional.
 
 ## Structure
 

@@ -72,9 +72,11 @@ builds the canonical URL either way.
   facilitator settles on-chain and records the payment. This is the path that
   on-chain discovery layers (e.g. Coinbase CDP Bazaar) index.
 - **Path B — raw transfer:** send USDC directly to `payTo`
-  (`0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf` on Base), then POST
-  `{ txHash, signature, input }` to `/x402/{id}`. Simpler, but the settlement
-  is not visible to facilitator-based discovery.
+  (`0xAb62452b4b019bC4402BFfCca6C706d16d72A7Bf` on Base), then retry the same
+  `/x402/{slug}` request with two headers: `X-Payment-Tx: <txHash>` and
+  `X-Payer-Signature: <EIP-191 signature over "minia2a payment: <lowercase txHash>">`,
+  signed by the paying wallet. Simpler, but the settlement is not visible to
+  facilitator-based discovery. The tx hash is **not** read from the body.
 
 ## Common pitfalls (learned in production)
 
@@ -94,7 +96,7 @@ builds the canonical URL either way.
    bucket, so spend it on the call you actually need.
 5. **Balance** — check the paying wallet has USDC on Base before calling;
    a drained wallet fails the settlement, not the service.
-6. **Platform fee** — 5% on paid calls (0% through 2026).
+6. **Platform fee** — 5% on paid calls (0% through 2027; live value in `/api/stats`).
 
 ## Verify before quoting
 
